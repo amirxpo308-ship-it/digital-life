@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}نقش خانواده و مدرسه | Digital Life{% endblock %}
+
+{% block content %}
+
+<section class="article">
+
+    <nav class="breadcrumb">
+        <a href="/">خانه</a>
+        <span>←</span>
+        <a href="/">پژوهش</a>
+        <span>←</span>
+        <strong>{{ page_title }}</strong>
+        <span class="breadcrumb-number">
+            {{ "%02d"|format(page_id) }} / 13
+        </span>
+    </nav>
+<div class="research-progress">
+    <div class="research-progress-info">
+        <strong>پیشرفت پژوهش</strong>
+        <span>{{ ((page_id / 13) * 100)|round|int }}٪</span>
+    </div>
+<div class="reading-time">
+    <span>⏱️</span>
+    <span>{{ reading_time }} دقیقه مطالعه</span>
+</div>
+    <div class="research-progress-track">
+        <div class="research-progress-fill"
+             data-progress="{{ (page_id / 13) * 100 }}">
+        </div>
+    </div>
+
+    <small>بخش {{ page_id }} از ۱۳</small>
+</div>
+    <h1>نقش خانواده و مدرسه در استفاده صحیح از فضای مجازی</h1>
+    <p>
+        آموزش استفاده درست از فضای مجازی فقط وظیفه خود دانش‌آموز نیست.
+        خانواده و مدرسه نیز نقش مهمی در آگاه‌سازی، حمایت و محافظت از کودکان
+        و نوجوانان دارند.
+    </p>
+
+    <h2>۱. نقش خانواده</h2>
+    <ul>
+        <li><strong>آموزش و آگاهی:</strong> والدین باید درباره فرصت‌ها و خطرهای فضای مجازی با فرزندان خود گفت‌وگو کنند.</li>
+        <li><strong>تعیین قوانین مناسب:</strong> مشخص کردن زمان و شرایط استفاده از اینترنت به ایجاد تعادل کمک می‌کند.</li>
+        <li><strong>نظارت همراه با اعتماد:</strong> والدین باید بدون ایجاد ترس، درباره فعالیت‌های آنلاین فرزندان آگاهی داشته باشند.</li>
+        <li><strong>الگوی مناسب بودن:</strong> رفتار والدین در استفاده از تلفن همراه می‌تواند بر عادت‌های فرزندان تأثیر بگذارد.</li>
+        <li><strong>حمایت و راهنمایی:</strong> در صورت بروز مشکل، فرزندان باید بتوانند بدون ترس از سرزنش از والدین کمک بگیرند.</li>
+    </ul>
+
+    <h2>۲. نقش مدرسه</h2>
+    <ul>
+        <li><strong>آموزش سواد رسانه‌ای:</strong> دانش‌آموزان باید روش تشخیص اخبار جعلی و منابع معتبر را یاد بگیرند.</li>
+        <li><strong>آموزش امنیت اینترنت:</strong> شناخت حریم خصوصی، رمزهای عبور و خطرهای فضای مجازی ضروری است.</li>
+        <li><strong>استفاده آموزشی از فناوری:</strong> معلمان می‌توانند از ابزارهای دیجیتال برای جذاب‌تر شدن آموزش استفاده کنند.</li>
+        <li><strong>تقویت تفکر انتقادی:</strong> دانش‌آموزان باید یاد بگیرند هر مطلبی را بدون بررسی نپذیرند.</li>
+        <li><strong>مقابله با آزار اینترنتی:</strong> مدرسه باید محیطی امن برای گزارش و پیگیری مشکلات دانش‌آموزان فراهم کند.</li>
+    </ul>
+
+    <h2>۳. همکاری خانواده و مدرسه</h2>
+
+    <p>
+        اگر خانواده و مدرسه با یکدیگر همکاری کنند، دانش‌آموزان بهتر می‌توانند
+        از فرصت‌های فناوری استفاده کنند و در برابر خطرهای آن آگاهانه رفتار کنند.
+    </p>
+
+    <p>
+        برای مثال، والدین و معلمان می‌توانند با آموزش روش‌های جست‌وجوی علمی،
+        به دانش‌آموزان کمک کنند تحقیقات خود را از منابع معتبر انجام دهند.
+    </p>
+
+    <p class="conclusion">
+        خانواده و مدرسه با آموزش، گفت‌وگو، حمایت و ایجاد قوانین مناسب
+        می‌توانند نسل آگاه‌تر و مسئول‌تری در فضای دیجیتال پرورش دهند.
+    </p>
+<nav class="page-navigation">
+
+    {% if previous_page %}
+    <a href="/page/{{ previous_page }}" class="page-nav-link page-nav-prev">
+        <small>← صفحه قبلی</small>
+        <strong>{{ previous_title }}</strong>
+    </a>
+    {% endif %}
+
+    {% if next_page %}
+    <a href="/page/{{ next_page }}" class="page-nav-link page-nav-next">
+        <small>صفحه بعدی →</small>
+        <strong>{{ next_title }}</strong>
+    </a>
+    {% endif %}
+
+</nav>
+</section>
+
+{% endblock %}

@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Digital Life{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">D</span>
+            <span>DIGITAL <strong>LIFE</strong></span>
+        </a>
+
+       
+<nav class="main-nav">
+
+    <a href="/" class="nav-link">خانه</a>
+
+    <div class="dropdown">
+        <button class="dropdown-btn">
+            بخش‌های پژوهش
+            <span>⌄</span>
+        </button>
+
+        <div class="dropdown-content">
+            <a href="/page/1">مقدمه و آشنایی با فضای مجازی</a>
+            <a href="/page/2">تأثیر فضای مجازی بر زندگی فردی</a>
+            <a href="/page/3">تأثیر فضای مجازی بر زندگی اجتماعی</a>
+            <a href="/page/4">فضای مجازی و آموزش دانش‌آموزان</a>
+            <a href="/page/5">سلامت جسمی و روانی</a>
+            <a href="/page/6">فرهنگ و سبک زندگی</a>
+            <a href="/page/7">اخبار جعلی و اطلاعات نادرست</a>
+            <a href="/page/8">راهکارهای استفاده هوشمندانه</a>
+            <a href="/page/9">نقش خانواده و مدرسه</a>
+            <a href="/page/10">سواد رسانه‌ای</a>
+            <a href="/page/11">آینده فضای مجازی</a>
+            <a href="/page/12">بررسی علمی تأثیر فضای مجازی</a>
+            <a href="/page/13">جمع‌بندی و نتیجه‌گیری</a>
+        </div>
+    </div>
+
+    <div class="search-container">
+        <button class="search-btn" id="searchBtn">🔍</button>
+
+        <div class="search-box" id="searchBox">
+            <input
+                type="text"
+                id="pageSearch"
+                placeholder="جست‌وجو در بخش‌های پژوهش..."
+            >
+            <div id="searchResults"></div>
+        </div>
+    </div>
+
+</nav>
+
+<div class="header-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+        ☀️
+    </button>
+
+    <div class="header-status">
+        <span class="status-dot"></span>
+        دنیای دیجیتال
+    </div>
+</div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+<footer class="site-footer">
+    <div class="footer-brand">
+        DIGITAL <strong>LIFE</strong>
+    </div>
+
+    <p>
+        سفری برای شناخت فرصت‌ها و چالش‌های دنیای دیجیتال
+    </p>
+
+    <a href="/">بازگشت به صفحهٔ اصلی ↑</a>
+
+    <div class="footer-line"></div>
+
+    <small>Digital Life | پژوهشی درباره تأثیر فضای مجازی بر زندگی انسان</small>
+</footer>
+<div class="reading-progress" id="readingProgress"></div>
+
+<script>
+window.addEventListener("scroll", function () {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+    const progress = scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    document.getElementById("readingProgress").style.width =
+        progress + "%";
+});
+</script>
+<script>
+const themeToggle = document.getElementById("themeToggle");
+
+if (localStorage.getItem("digitalLifeTheme") === "light") {
+    document.body.classList.add("light-theme");
+    themeToggle.textContent = "🌙";
+}
+
+themeToggle.addEventListener("click", function () {
+    document.body.classList.toggle("light-theme");
+
+    const isLight =
+        document.body.classList.contains("light-theme");
+
+    localStorage.setItem(
+        "digitalLifeTheme",
+        isLight ? "light" : "dark"
+    );
+
+    themeToggle.textContent = isLight ? "🌙" : "☀️";
+});
+</script>
+<button id="backToTop" class="back-to-top" title="بازگشت به بالا">
+    ↑
+</button>
+
+<script>
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function () {
+    if (window.scrollY > 350) {
+        backToTop.classList.add("show");
+    } else {
+        backToTop.classList.remove("show");
+    }
+});
+
+backToTop.addEventListener("click", function () {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
+
+<script>
+
+const searchBtn = document.getElementById("searchBtn");
+const searchBox = document.getElementById("searchBox");
+const pageSearch = document.getElementById("pageSearch");
+const searchResults = document.getElementById("searchResults");
+
+const researchPages = [
+    "مقدمه و آشنایی با فضای مجازی",
+    "تأثیر فضای مجازی بر زندگی فردی",
+    "تأثیر فضای مجازی بر زندگی اجتماعی",
+    "فضای مجازی و آموزش دانش‌آموزان",
+    "تأثیر فضای مجازی بر سلامت جسمی و روانی",
+    "تأثیر فضای مجازی بر فرهنگ و سبک زندگی",
+    "اخبار جعلی و اطلاعات نادرست در فضای مجازی",
+    "راهکارهای استفاده هوشمندانه از فضای مجازی",
+    "نقش خانواده و مدرسه در استفاده صحیح از فضای مجازی",
+    "سواد رسانه‌ای و اهمیت آن در زندگی دیجیتال",
+    "آینده فضای مجازی و فناوری‌های نوین",
+    "بررسی علمی تأثیر فضای مجازی بر زندگی انسان",
+    "جمع‌بندی و نتیجه‌گیری نهایی پژوهش"
+];
+
+function normalizeText(text) {
+    return text.toLowerCase()
+        .replace(/ي/g, "ی")
+        .replace(/ك/g, "ک")
+        .replace(/\u200c/g, " ")
+        .trim();
+}
+
+searchBtn.addEventListener("click", function () {
+    searchBox.classList.toggle("active");
+
+    if (searchBox.classList.contains("active")) {
+        pageSearch.focus();
+    } else {
+        pageSearch.value = "";
+        searchResults.innerHTML = "";
+    }
+});
+
+pageSearch.addEventListener("input", function () {
+    const query = normalizeText(pageSearch.value);
+    searchResults.innerHTML = "";
+
+    if (!query) return;
+
+    const matches = researchPages
+        .map((title, index) => ({ title, index }))
+        .filter(page => normalizeText(page.title).includes(query));
+
+    const count = document.createElement("div");
+    count.className = "search-count";
+    count.textContent = matches.length + " نتیجه پیدا شد";
+    searchResults.appendChild(count);
+
+    if (matches.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "search-empty";
+        empty.textContent = "🔎 نتیجه‌ای پیدا نشد؛ عبارت دیگری امتحان کن.";
+        searchResults.appendChild(empty);
+        return;
+    }
+
+    matches.forEach(page => {
+        const link = document.createElement("a");
+        link.href = "/page/" + (page.index + 1);
+        link.className = "search-result";
+
+        const number = String(page.index + 1).padStart(2, "0");
+        link.textContent = number + " / 13  |  " + page.title;
+
+        searchResults.appendChild(link);
+    });
+});
+
+document.addEventListener("click", function (event) {
+    if (!searchBox.contains(event.target) &&
+        !searchBtn.contains(event.target)) {
+        searchBox.classList.remove("active");
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        searchBox.classList.remove("active");
+    }
+});
+
+</script>
+
+<script>
+const readingProgress = document.getElementById("readingProgress");
+
+function updateReadingProgress() {
+    const scrollTop = window.scrollY;
+    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    readingProgress.style.width = progress + "%";
+}
+
+window.addEventListener("scroll", updateReadingProgress);
+window.addEventListener("resize", updateReadingProgress);
+
+updateReadingProgress();
+</script>
+
+<script>
+document.querySelectorAll(".research-progress-fill").forEach(bar => {
+    const progress = Number(bar.dataset.progress);
+    bar.style.width = progress + "%";
+});
+</script>
+
+</body>
+</html>

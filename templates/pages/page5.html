@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block title %}تأثیر فضای مجازی بر سلامت جسمی و روانی | Digital Life{% endblock %}
+
+{% block content %}
+
+<section class="article">
+
+    <nav class="breadcrumb">
+        <a href="/">خانه</a>
+        <span>←</span>
+        <a href="/">پژوهش</a>
+        <span>←</span>
+        <strong>{{ page_title }}</strong>
+        <span class="breadcrumb-number">
+            {{ "%02d"|format(page_id) }} / 13
+        </span>
+    </nav>
+<div class="research-progress">
+    <div class="research-progress-info">
+        <strong>پیشرفت پژوهش</strong>
+        <span>{{ ((page_id / 13) * 100)|round|int }}٪</span>
+    </div>
+<div class="reading-time">
+    <span>⏱️</span>
+    <span>{{ reading_time }} دقیقه مطالعه</span>
+</div>
+    <div class="research-progress-track">
+        <div class="research-progress-fill"
+             data-progress="{{ (page_id / 13) * 100 }}">
+        </div>
+    </div>
+
+    <small>بخش {{ page_id }} از ۱۳</small>
+</div>
+   <h1>تأثیر فضای مجازی بر سلامت جسمی و روانی</h1>
+    <p>
+        فضای مجازی می‌تواند بر سلامت جسم و روان انسان تأثیر بگذارد.
+        نوع محتوا، مدت استفاده و زمان استفاده از اینترنت در میزان این تأثیر نقش مهمی دارند.
+    </p>
+
+    <h2>۱. تأثیرات روانی</h2>
+    <ul>
+        <li><strong>اضطراب و نگرانی:</strong> دنبال کردن مداوم اخبار نگران‌کننده و مقایسه خود با دیگران ممکن است اضطراب ایجاد کند.</li>
+        <li><strong>احساس تنهایی:</strong> ارتباط مجازی اگر جای روابط واقعی را بگیرد، ممکن است احساس تنهایی را افزایش دهد.</li>
+        <li><strong>کاهش اعتمادبه‌نفس:</strong> مقایسه ظاهر، موفقیت‌ها و زندگی خود با تصاویر انتخاب‌شده دیگران می‌تواند باعث نارضایتی شود.</li>
+        <li><strong>آزار اینترنتی:</strong> توهین و تهدید در فضای مجازی ممکن است به سلامت روان آسیب برساند.</li>
+        <li><strong>حمایت و آرامش:</strong> ارتباط با دوستان، گروه‌های حمایتی و محتوای آموزشی مناسب می‌تواند احساس حمایت و آگاهی را افزایش دهد.</li>
+    </ul>
+
+    <h2>۲. تأثیرات جسمی</h2>
+    <ul>
+        <li><strong>خستگی چشم:</strong> نگاه طولانی به صفحه‌نمایش ممکن است باعث خشکی و خستگی چشم شود.</li>
+        <li><strong>گردن‌درد و کمردرد:</strong> نشستن طولانی و وضعیت نامناسب بدن می‌تواند به گردن و ستون فقرات فشار وارد کند.</li>
+        <li><strong>کم‌تحرکی:</strong> زمان زیاد در حالت نشسته، فرصت ورزش و فعالیت بدنی را کاهش می‌دهد.</li>
+        <li><strong>اختلال خواب:</strong> استفاده از تلفن همراه پیش از خواب ممکن است خواب را به تأخیر بیندازد و کیفیت آن را کاهش دهد.</li>
+        <li><strong>خستگی:</strong> استفاده طولانی و بدون استراحت می‌تواند باعث خستگی جسمی و ذهنی شود.</li>
+    </ul>
+
+    <h2>۳. راهکارهای حفظ سلامت</h2>
+    <ul>
+        <li>هنگام استفاده طولانی از صفحه‌نمایش، به چشم‌ها استراحت بدهیم.</li>
+        <li>وضعیت نشستن و فاصله مناسب از صفحه‌نمایش را رعایت کنیم.</li>
+        <li>در طول روز فعالیت بدنی و ورزش داشته باشیم.</li>
+        <li>پیش از خواب، استفاده از تلفن همراه را محدود کنیم.</li>
+        <li>زمان مشخصی برای استفاده از شبکه‌های اجتماعی تعیین کنیم.</li>
+        <li>در صورت مواجهه با آزار اینترنتی، از یک بزرگسال مورد اعتماد کمک بگیریم.</li>
+    </ul>
+
+    <p class="conclusion">
+        فضای مجازی به‌خودی‌خود دشمن سلامت نیست. آنچه اهمیت دارد، انتخاب محتوای مناسب،
+        رعایت تعادل و داشتن عادت‌های سالم در استفاده از فناوری است.
+    </p>
+<nav class="page-navigation">
+
+    {% if previous_page %}
+    <a href="/page/{{ previous_page }}" class="page-nav-link page-nav-prev">
+        <small>← صفحه قبلی</small>
+        <strong>{{ previous_title }}</strong>
+    </a>
+    {% endif %}
+
+    {% if next_page %}
+    <a href="/page/{{ next_page }}" class="page-nav-link page-nav-next">
+        <small>صفحه بعدی →</small>
+        <strong>{{ next_title }}</strong>
+    </a>
+    {% endif %}
+
+</nav>
+</section>
+
+{% endblock %}

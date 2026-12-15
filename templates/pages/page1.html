@@ -1,0 +1,117 @@
+
+{% extends "base.html" %}
+
+{% block title %}مقدمه و آشنایی با فضای مجازی | Digital Life{% endblock %}
+
+{% block content %}
+<section class="article">
+
+   <nav class="breadcrumb">
+    <a href="/">خانه</a>
+    <span>←</span>
+    <a href="/">پژوهش</a>
+    <span>←</span>
+    <strong>{{ page_title }}</strong>
+    <span class="breadcrumb-number">
+        {{ "%02d"|format(page_id) }} / 13
+    </span>
+</nav>
+    <div class="article-top">
+        <span class="article-label">DIGITAL LIFE / RESEARCH</span>
+        <span class="article-number">01 / 13</span>
+    </div>
+<div class="research-progress">
+    <div class="research-progress-info">
+        <strong>پیشرفت پژوهش</strong>
+        <span>{{ ((page_id / 13) * 100)|round|int }}٪</span>
+    </div>
+<div class="reading-time">
+    <span>⏱️</span>
+    <span>{{ reading_time }} دقیقه مطالعه</span>
+</div>
+    <div class="research-progress-track">
+        <div class="research-progress-fill"
+             data-progress="{{ (page_id / 13) * 100 }}">
+        </div>
+    </div>
+
+    <small>بخش {{ page_id }} از ۱۳</small>
+</div>
+    <h1>مقدمه و آشنایی با فضای مجازی</h1>
+
+    <p class="article-intro">
+        آشنایی با دنیای دیجیتال، کاربردها و تأثیرات آن در زندگی امروز.
+    </p>
+
+    <div class="article-toc">
+        <h3>فهرست مطالب این بخش</h3>
+        <a href="#definition">۱. فضای مجازی چیست؟</a>
+        <a href="#examples">۲. نمونه‌هایی از فضای مجازی</a>
+        <a href="#summary">۳. نتیجه‌گیری</a>
+    </div>
+
+    <h2 id="definition">فضای مجازی چیست؟</h2>
+
+    <p>
+        امروزه فضای مجازی به بخش مهمی از زندگی انسان‌ها تبدیل شده است.
+        ما هر روز برای ارتباط با دیگران، آموزش، سرگرمی، خرید و کسب اطلاعات
+        از اینترنت استفاده می‌کنیم.
+    </p>
+
+    <p>
+        فضای مجازی این امکان را فراهم کرده است که بدون توجه به فاصله جغرافیایی
+        با دیگران ارتباط برقرار کنیم و در مدت کوتاهی به اطلاعات زیادی دسترسی داشته باشیم.
+    </p>
+
+    <p>
+        البته استفاده نادرست و بیش از اندازه از آن می‌تواند مشکلاتی مانند
+        کاهش تمرکز، وابستگی به تلفن همراه، انتشار اخبار نادرست و تهدید
+        حریم خصوصی ایجاد کند.
+    </p>
+
+    <p>
+        فضای مجازی محیطی دیجیتال است که با کمک اینترنت امکان ارتباط،
+        یادگیری، انتشار اطلاعات و انجام فعالیت‌های مختلف را فراهم می‌کند.
+    </p>
+
+    <h2 id="examples">نمونه‌هایی از فضای مجازی</h2>
+
+    <ul>
+        <li>شبکه‌های اجتماعی مانند اینستاگرام و تلگرام</li>
+        <li>وب‌سایت‌های آموزشی</li>
+        <li>بازی‌های آنلاین</li>
+        <li>فروشگاه‌های اینترنتی</li>
+        <li>کلاس‌های آنلاین</li>
+    </ul>
+
+    <p class="conclusion" id="summary">
+        فضای مجازی فقط شبکه‌های اجتماعی نیست، بلکه تمام محیط‌های اینترنتی
+        و دیجیتالی را شامل می‌شود.
+    </p>
+
+    <div class="article-navigation">
+        <a href="/">⌂ صفحه اصلی</a>
+        <a href="/page/2">بخش بعدی ←</a>
+    </div>
+
+<nav class="page-navigation">
+
+    {% if previous_page %}
+    <a href="/page/{{ previous_page }}" class="page-nav-link page-nav-prev">
+        <small>← صفحه قبلی</small>
+        <strong>{{ previous_title }}</strong>
+    </a>
+    {% endif %}
+
+    {% if next_page %}
+    <a href="/page/{{ next_page }}" class="page-nav-link page-nav-next">
+        <small>صفحه بعدی →</small>
+        <strong>{{ next_title }}</strong>
+    </a>
+    {% endif %}
+
+</nav>
+
+</section>
+
+{% endblock %}

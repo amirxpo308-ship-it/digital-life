@@ -1,0 +1,111 @@
+
+{% extends "base.html" %}
+
+{% block title %}جمع‌بندی و نتیجه‌گیری نهایی پژوهش | Digital Life{% endblock %}
+
+{% block content %}
+<section class="article">
+
+    <nav class="breadcrumb">
+        <a href="/">خانه</a>
+        <span>←</span>
+        <a href="/">پژوهش</a>
+        <span>←</span>
+        <strong>{{ page_title }}</strong>
+        <span class="breadcrumb-number">
+            {{ "%02d"|format(page_id) }} / 13
+        </span>
+    </nav>
+<div class="research-progress">
+    <div class="research-progress-info">
+        <strong>پیشرفت پژوهش</strong>
+        <span>{{ ((page_id / 13) * 100)|round|int }}٪</span>
+    </div>
+<div class="reading-time">
+    <span>⏱️</span>
+    <span>{{ reading_time }} دقیقه مطالعه</span>
+</div>
+    <div class="research-progress-track">
+        <div class="research-progress-fill"
+             data-progress="{{ (page_id / 13) * 100 }}">
+        </div>
+    </div>
+
+    <small>بخش {{ page_id }} از ۱۳</small>
+</div>
+    <h1>جمع‌بندی و نتیجه‌گیری نهایی پژوهش</h1>
+     <p>
+        فضای مجازی یکی از مهم‌ترین بخش‌های زندگی انسان در دنیای امروز است.
+        این فناوری توانسته است روش ارتباط، آموزش، کسب اطلاعات و حتی سبک زندگی مردم را تغییر دهد.
+    </p>
+
+    <p>
+        در این پژوهش دریافتیم که فضای مجازی دارای فرصت‌ها و تهدیدهای مختلفی است.
+    </p>
+
+    <h2>مهم‌ترین فرصت‌ها</h2>
+
+    <ul>
+        <li>دسترسی سریع به اطلاعات و منابع آموزشی</li>
+        <li>یادگیری مهارت‌های جدید</li>
+        <li>گسترش ارتباطات و همکاری‌های اجتماعی</li>
+        <li>تقویت خلاقیت و توانایی‌های فردی</li>
+        <li>آشنایی با فرهنگ‌ها و دیدگاه‌های مختلف</li>
+    </ul>
+
+    <h2>مهم‌ترین تهدیدها</h2>
+
+    <ul>
+        <li>وابستگی بیش از اندازه به اینترنت</li>
+        <li>کاهش تمرکز و اختلال در خواب</li>
+        <li>انتشار اخبار جعلی و اطلاعات نادرست</li>
+        <li>تهدید حریم خصوصی و امنیت اطلاعات</li>
+        <li>کاهش برخی ارتباطات حضوری</li>
+        <li>آزار اینترنتی و آسیب‌های روانی</li>
+    </ul>
+
+    <h2>راه رسیدن به استفاده درست</h2>
+
+    <p>
+        برای بهره‌مندی از فرصت‌های فضای مجازی باید سواد رسانه‌ای خود را افزایش دهیم،
+        زمان استفاده را مدیریت کنیم، منابع معتبر را بشناسیم، از اطلاعات شخصی محافظت کنیم
+        و ارتباطات واقعی و فعالیت‌های روزمره خود را حفظ کنیم.
+    </p>
+
+    <h2>نتیجه‌گیری نهایی</h2>
+
+    <p>
+        فضای مجازی نه یک تهدید مطلق است و نه یک فرصت بدون خطر.
+        این ابزار مانند بسیاری از فناوری‌های دیگر، به شیوه استفاده انسان‌ها بستگی دارد.
+    </p>
+
+    <p>
+        اگر با آگاهی، تفکر انتقادی و مسئولیت‌پذیری از آن استفاده کنیم،
+        می‌توانیم از امکانات آن برای پیشرفت علمی، فرهنگی و اجتماعی بهره ببریم
+        و آسیب‌های احتمالی را کاهش دهیم.
+    </p>
+
+    <p class="conclusion">
+        مهم نیست فقط چقدر در فضای مجازی حضور داریم؛
+        مهم این است که چگونه از آن استفاده می‌کنیم.
+    </p>
+<nav class="page-navigation">
+
+    {% if previous_page %}
+    <a href="/page/{{ previous_page }}" class="page-nav-link page-nav-prev">
+        <small>← صفحه قبلی</small>
+        <strong>{{ previous_title }}</strong>
+    </a>
+    {% endif %}
+
+    {% if next_page %}
+    <a href="/page/{{ next_page }}" class="page-nav-link page-nav-next">
+        <small>صفحه بعدی →</small>
+        <strong>{{ next_title }}</strong>
+    </a>
+    {% endif %}
+
+</nav>
+</section>
+
+{% endblock %}
